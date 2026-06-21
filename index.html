@@ -865,5 +865,43 @@
     }
   });
 </script>
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("eV33KDRutQuYBSaic");
+
+document.querySelector(".form-submit").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("f-name").value.trim();
+    const email = document.getElementById("f-email").value.trim();
+    const message = document.getElementById("f-msg").value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    emailjs.send(
+        "service_4y2fhtg",
+        "template_zijszkf",
+        {
+            from_name: name,
+            from_email: email,
+            message: message
+        }
+    )
+    .then(() => {
+        alert("Message sent successfully!");
+        document.getElementById("f-name").value = "";
+        document.getElementById("f-email").value = "";
+        document.getElementById("f-msg").value = "";
+    })
+    .catch((error) => {
+        console.error(error);
+        alert("Failed to send message.");
+    });
+});
+</script>
 </body>
 </html>
